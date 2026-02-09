@@ -1,0 +1,81 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  background: radial-gradient(circle at 30% 20%, #1d1f4d, #0c0d25 55%, #080914);
+  color: #eef0ff;
+}
+
+.calculator {
+  width: min(360px, 92vw);
+  padding: 22px;
+  border-radius: 28px;
+  background: linear-gradient(160deg, #141744, #0f1030 60%, #0b0c24);
+  box-shadow: 0 25px 60px rgba(5, 7, 26, 0.65);
+}
+
+.display {
+  padding: 14px 6px 22px;
+  display: grid;
+  gap: 6px;
+  min-height: 92px;
+}
+
+.expression {
+  font-size: 20px;
+  color: rgba(238, 240, 255, 0.7);
+  min-height: 26px;
+  text-align: right;
+  word-break: break-all;
+}
+
+.result {
+  font-size: 34px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.pad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.key {
+  height: 54px;
+  border: none;
+  border-radius: 16px;
+  background: #1a1d49;
+  color: #e7e9ff;
+  font-size: 18px;
+  font-weight: 500;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.2s ease;
+}
+
+.key:active {
+  transform: translateY(2px);
+}
+
+.key-ghost {
+  background: rgba(51, 60, 140, 0.55);
+}
+
+.key-op {
+  background: #2a2e74;
+  color: #dfe3ff;
+}
+
+.key-eq {
+  background: linear-gradient(160deg, #8a45ff, #5a3bff);
+  color: #fff;
+  font-weight: 600;
+}
