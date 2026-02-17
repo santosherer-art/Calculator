@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Poem - Santhosh ER</title>
+    <meta name="description" content="Read the full poem by Santhosh ER">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .poem-hero {
+            width: 100%;
+            height: 60vh;
+            min-height: 400px;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 23, 42, 0.3), rgba(15, 23, 42, 0.7));
+        }
+
+        .poem-detail-container {
+            min-height: 50vh;
+            background: var(--primary-bg);
+            padding: 4rem 5% 4rem;
+            color: var(--text-light);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-gold);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            margin-bottom: 3rem;
+            transition: var(--transition);
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+        }
+
+        .poem-detail-content {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .poem-detail-title {
+            font-family: var(--font-malayalam);
+            font-size: 3rem;
+            color: var(--accent-gold);
+            margin-bottom: 1rem;
+            text-align: center;
+            padding-bottom: 1rem;
+        }
+
+        .poem-headline {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            text-align: center;
+            font-style: italic;
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .poem-detail-text {
+            font-family: var(--font-malayalam);
+            font-size: 1.5rem;
+            line-height: 2.5;
+            color: rgba(255, 255, 255, 0.9);
+            white-space: pre-line;
+            text-align: left;
+        }
+
+        .poem-author {
+            text-align: right;
+            margin-top: 3rem;
+            font-family: var(--font-heading);
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .poem-hero {
+                height: 40vh;
+                min-height: 300px;
+                background-attachment: scroll;
+            }
+
+            .poem-detail-title {
+                font-size: 2rem;
+            }
+
+            .poem-headline {
+                font-size: 1rem;
+            }
+
+            .poem-detail-text {
+                font-size: 1.2rem;
+                line-height: 2;
+            }
+
+            .poem-detail-content {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">Santhosh ER</div>
+        <ul class="nav-links">
+            <li><a href="index.html#hero">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#poems">Poems</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="hamburger">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <div class="poem-hero" id="poem-hero">
+        <div class="hero-overlay"></div>
+    </div>
+
+    <div class="poem-detail-container">
+        <a href="index.html#poems" class="back-link">
+            <i class="fas fa-arrow-left"></i> Back to All Poems
+        </a>
+
+        <div class="poem-detail-content">
+            <h1 id="poem-title" class="poem-detail-title"></h1>
+            <p id="poem-headline" class="poem-headline"></p>
+            <div id="poem-text" class="poem-detail-text"></div>
+            <p class="poem-author">- സന്തോഷ് ഇടച്ചിറ</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 Santhosh ER. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // Get the poem ID from the URL query parameter
+        const urlParams = new URLSearchParams(window.location.search);
+        const poemId = parseInt(urlParams.get('id'));
+
+        // Poems data (same as in script.js)
+        const poems = [
+            {
+                id: 1,
+                title: "പരിഭവം",
+                headline: "A fleeting encounter with beauty, left with memories and silent grief",
+                image: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?q=80&w=2427&auto=format&fit=crop",
+                content: `കൽപ്പടവിലെവിടെയോ 
+
+കാട്ടു പൂവായി വിരിഞ്ഞ
+
+എന്നെ തിരഞ്ഞെന്തിനു നീ വന്നു 
+
+എന്തിനെന്നെ പ്രണയിച്ചു 
+
+എന്തിനെന്നെ ഇക്കിളിപ്പെടുത്തി 
+
+എന്തിനെന്റെ  മധു നുകർന്നു 
+
+എങ്കിലും പരിഭവം ഇല്ലെനിക്കിന്നോളം 
+
+പരിഭവമൊന്നുമാത്രം 
+
+ഒരു വാക്കുപോലും മൊഴിയാതെ 
+
+ഞാൻ പോലുമറിയാതെ 
+
+എന്നിലെ പൂമ്പൊടികൾ
+
+അടർത്തിയെടുത്തു
+
+കടന്നു കളഞ്ഞ കരിവണ്ടേ  
+
+നിന്നോട് മാത്രം`
+            },
+            {
+                id: 2,
+                title: "നിഴൽ",
+                headline: "Chasing shadows, longing for dreams that remain forever beyond reach",
+                image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=2670&auto=format&fit=crop",
+                content: `ജാലകപ്പടിയിലൂടെത്തി നോക്കിടുന്ന 
+നിഴലേ നിനക്കഴലിന്റെ ഗന്ധം 
+അഴലുമായരികിൽ നിൽക്കുമ്പോള കലുവാനാകുമോ നിനക്കീ ജന്മം 
+അഴലിന്റെ തോഴനായരികിലെപ്പോഴും പിടയുന്നതെന്തിന് നീ വൃഥാ
+
+ഞാൻ പിടഞ്ഞ
+വഴികളിലൂടെന്തിനായി അലയുന്നു നീ..... 
+ഞാൻ നനഞ്ഞ പെയ്ത്തു
+മഴകളിലെന്തിനു നനയുന്നു നീ.....
+
+നിന്റെ സ്വപ്നങ്ങളിലെ
+പട്ടുനൂലിഴകളാവാൻ
+കൊതിയുണ്ടെങ്കിലും 
+ആവില്ലെനിക്ക് നിന്നെ
+ചേർത്തൊന്നു പുണരുവാൻ 
+ആവില്ലെനിക്ക് നിന്നെ
+ചേർത്തൊന്നു ചുംബിക്കുവാൻ
+
+നിഴലേ അകലുക
+നിന്റെ സ്വപ്നങ്ങൾ തേടി 
+അഴൽ മാത്രമാണെനിക്ക് സ്വന്തം.......`
+            },
+            {
+                id: 3,
+                title: "തിര",
+                headline: "Exhausted by waves of life, seeking silence and peace in solitude",
+                image: "https://images.unsplash.com/photo-1505142468610-359e7d316be0?q=80&w=2626&auto=format&fit=crop",
+                content: `തിരകളെണ്ണി ഞാൻ മടുത്തു
+തീരത്തിനിയിരിക്കാം
+ഇത്തിരിനേരം......
+ഓടി മടുത്തെന്റെ
+കാലുകൾ
+കടമെടുക്കട്ടെ
+ഞാനൊരു വെപ്പ് കാൽ.......
+കേട്ടു കേൾവികൾ
+അലോസരപ്പെടുത്തുന്നു
+കാതുകൾ
+നിശാബദ്ധതയിലേക്കൊന്നെന്റെ
+കാതുകളെ വലിച്ചെറിയട്ടെ.....
+തിമിരം ബാധിച്ചെന്റെ
+കണ്ണുകൾ ചൂഴ്ന്ന്
+കഴുകന്മാർ കൊത്തി വലിച്ചിടട്ടെ.....
+വിചിത്രാക്ഷരങ്ങൾ
+അടുക്കി കൂട്ടി
+നാക്കുപോലും മടുത്തിരിക്കുന്നു
+പിഴുതെറിഞ്ഞു മൗനത്തിന്റെ താഴ്വരയിലേക്കൊന്ന്
+ പോകണമിന്നെനിക്ക് .....
+സ്നേഹിക്കയില്ലിനി
+ഞാനൊരിക്കലും
+ആത്മാർത്ഥ
+സ്നേഹമാണെന്റെ
+തോൽവി......`
+            }
+        ];
+
+        // Find the poem with the matching ID
+        const poem = poems.find(p => p.id === poemId);
+
+        // Display the poem or show error
+        if (poem) {
+            const heroSection = document.getElementById('poem-hero');
+            if (poem.image && heroSection) {
+                heroSection.style.backgroundImage = `url('${poem.image}')`;
+            }
+
+            document.getElementById('poem-title').textContent = poem.title;
+
+            const headlineEl = document.getElementById('poem-headline');
+            if (poem.headline && headlineEl) {
+                headlineEl.textContent = poem.headline;
+            }
+
+            document.getElementById('poem-text').textContent = poem.content;
+            document.getElementById('page-title').textContent = `${poem.title} - Santhosh ER`;
+        } else {
+            document.getElementById('poem-title').textContent = 'Poem Not Found';
+            document.getElementById('poem-text').textContent = 'The requested poem could not be found';
+        }
+
+        // Mobile menu functionality
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        if (hamburger) {
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+            });
+        }
+
+        document.querySelectorAll('.nav-links li a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
